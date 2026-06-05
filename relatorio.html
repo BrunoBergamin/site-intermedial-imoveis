@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório de Melhorias — Intermedial Imóveis | Análise Técnica do Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16222e;--ink-soft:#5b6b7b;--paper:#f5f8fa;--white:#fff;
+  --primary:#015c8a;--primary-dark:#01486c;--primary-soft:#e7f3f9;
+  --navy:#0b2540;--gold:#d4a14e;
+  --red:#dc2626;--red-soft:#fee2e2;
+  --orange:#ea780c;--orange-soft:#ffedd5;
+  --yellow:#ca8a04;--yellow-soft:#fef9c3;
+  --green:#16a34a;--green-soft:#dcfce7;
+  --radius:18px;
+  --shadow-sm:0 2px 10px rgba(11,37,64,.06);
+  --shadow-md:0 10px 35px rgba(11,37,64,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;line-height:1.2}
+.container{width:min(1000px,92%);margin-inline:auto}
+code{font-family:Consolas,monospace;background:#e8eef3;padding:2px 7px;border-radius:6px;font-size:.86em;color:#0b4f76}
+pre{background:#0b2540;color:#cfe3f2;border-radius:14px;padding:20px 24px;overflow-x:auto;font-size:.85rem;line-height:1.6;margin:16px 0}
+pre code{background:none;color:inherit;padding:0}
+
+/* ===== Abas ===== */
+.tabs{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.tabs .container{display:flex;gap:6px;overflow-x:auto}
+.tabs a{font-family:'Plus Jakarta Sans';font-size:.84rem;font-weight:600;color:#8da6bc;padding:16px 20px;white-space:nowrap;border-bottom:3px solid transparent;transition:.2s;text-decoration:none}
+.tabs a:hover{color:#fff}
+.tabs a.active{color:#fff;border-bottom-color:var(--gold)}
+
+/* ===== Capa ===== */
+.cover{background:linear-gradient(135deg,#0b2540 0%,#103358 60%,#1a4a73 100%);color:#fff;padding:90px 0 70px;position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;top:-160px;right:-120px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(212,161,78,.35),transparent 70%)}
+.cover .container{position:relative}
+.cover .tag{display:inline-block;background:rgba(212,161,78,.16);border:1px solid rgba(212,161,78,.5);color:#f0d49e;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:8px 18px;border-radius:100px;margin-bottom:24px}
+.cover h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:800;max-width:720px}
+.cover h1 span{color:var(--gold)}
+.cover p{color:#bfd2e2;margin-top:18px;font-size:1.05rem;max-width:640px}
+.cover .meta{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}
+.cover .meta div b{display:block;font-family:'Plus Jakarta Sans';font-size:.95rem;color:#fff}
+.cover .meta div span{font-size:.8rem;color:#8da6bc}
+
+section{padding:64px 0}
+.sec-title{font-size:1.7rem;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:14px}
+.sec-title .num{width:40px;height:40px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:1rem;flex-shrink:0}
+.sec-sub{color:var(--ink-soft);margin-bottom:34px;max-width:720px}
+
+/* ===== Scores ===== */
+.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-44px;position:relative;z-index:2}
+.score{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-md);text-align:center;border-top:4px solid var(--red)}
+.score b{font-family:'Plus Jakarta Sans';font-size:1.9rem;font-weight:800;display:block;color:var(--red)}
+.score span{font-size:.78rem;color:var(--ink-soft);font-weight:600}
+@media(max-width:760px){.scores{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== Pontos positivos ===== */
+.goods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.good{background:var(--green-soft);border:1px solid #bbe7cc;border-radius:14px;padding:16px 20px;font-size:.9rem;color:#14532d;display:flex;gap:10px;align-items:flex-start}
+.good b{color:#15803d}
+@media(max-width:680px){.goods{grid-template-columns:1fr}}
+
+/* ===== Problemas ===== */
+.issue{background:var(--white);border:1px solid #e3ebf1;border-radius:var(--radius);padding:28px 30px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
+.issue-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.issue-head h3{font-size:1.08rem;flex:1;min-width:200px}
+.badge{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:100px;white-space:nowrap}
+.b-crit{background:var(--red-soft);color:var(--red)}
+.b-high{background:var(--orange-soft);color:var(--orange)}
+.b-med{background:var(--yellow-soft);color:var(--yellow)}
+.issue p{font-size:.93rem;color:var(--ink-soft)}
+.issue .impact{margin-top:12px;font-size:.88rem;background:var(--primary-soft);border-left:3px solid var(--primary);padding:10px 16px;border-radius:0 10px 10px 0;color:var(--ink)}
+.issue .impact b{color:var(--primary-dark)}
+
+/* ===== Tabela ===== */
+table{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);font-size:.9rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:14px 18px;font-family:'Plus Jakarta Sans';font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+td{padding:13px 18px;border-bottom:1px solid #eef3f7;color:var(--ink-soft)}
+tr:last-child td{border:none}
+td:first-child{font-weight:700;color:var(--ink)}
+
+/* ===== Antes / Depois ===== */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.vs-card{border-radius:var(--radius);padding:28px;border:1px solid #e3ebf1}
+.vs-card.old{background:#fdf2f2}
+.vs-card.new{background:#f0fdf4}
+.vs-card h3{font-size:1.05rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.vs-card ul{list-style:none}
+.vs-card li{font-size:.9rem;padding:7px 0 7px 28px;position:relative;color:var(--ink-soft)}
+.old li::before{content:"✗";position:absolute;left:0;color:var(--red);font-weight:800}
+.new li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
+
+/* ===== Roadmap ===== */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.phase{background:var(--white);border:1px solid #e3ebf1;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+.phase .n{width:34px;height:34px;border-radius:10px;background:var(--primary);color:#fff;display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:800;font-size:.9rem;margin-bottom:14px}
+.phase h4{font-size:.98rem;margin-bottom:8px}
+.phase p{font-size:.84rem;color:var(--ink-soft)}
+@media(max-width:860px){.road{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.road{grid-template-columns:1fr}}
+
+/* ===== CTA ===== */
+.final{background:linear-gradient(120deg,#0b2540,#103358);border-radius:24px;color:#fff;padding:54px;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(212,161,78,.3),transparent 70%)}
+.final h2{font-size:1.7rem;position:relative}
+.final p{color:#bfd2e2;margin:14px auto 28px;max-width:560px;position:relative}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--navy);font-family:'Plus Jakarta Sans';font-weight:700;padding:15px 32px;border-radius:14px;text-decoration:none;transition:.25s;position:relative}
+.btn:hover{transform:translateY(-2px);background:#e4b563}
+footer{text-align:center;padding:34px 0;color:var(--ink-soft);font-size:.82rem}
+
+@media print{
+  .cover{padding:50px 0}
+  section{padding:30px 0}
+  .issue,.score,.phase{box-shadow:none;break-inside:avoid}
+  .tabs{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== ABAS ===== -->
+<nav class="tabs">
+  <div class="container">
+    <a href="relatorio.html" class="active">📊 Relatório do Site</a>
+    <a href="google-meu-negocio.html">📍 Google Meu Negócio</a>
+    <a href="index.html">🌐 Ver o Site Novo</a>
+  </div>
+</nav>
+
+<!-- ===== CAPA ===== -->
+<div class="cover">
+  <div class="container">
+    <span class="tag">Relatório Técnico · Análise de Site</span>
+    <h1>Diagnóstico do site <span>intermedial.com.br</span> e proposta de modernização</h1>
+    <p>Análise realizada diretamente no código-fonte do site em produção, com evidências técnicas, impacto no negócio e plano de ação priorizado.</p>
+    <div class="meta">
+      <div><b>Intermedial Imóveis</b><span>Boituva / SP · CRECI J-20.293</span></div>
+      <div><b>05 de junho de 2026</b><span>Data da análise</span></div>
+      <div><b>12 problemas</b><span>3 críticos · 6 altos · 3 médios</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCORES ===== -->
+<div class="container">
+  <div class="scores">
+    <div class="score"><b>0</b><span>Imóveis visíveis para o Google na home</span></div>
+    <div class="score"><b>12/16</b><span>Imagens sem texto alternativo</span></div>
+    <div class="score"><b>2023</b><span>Bootstrap 4 sem suporte desde</span></div>
+    <div class="score"><b>135px</b><span>Imagem de compartilhamento (WhatsApp)</span></div>
+  </div>
+</div>
+
+<!-- ===== RESUMO ===== -->
+<section>
+  <div class="container">
+    <h2 class="sec-title"><span class="num">1</span>Resumo executivo</h2>
+    <p class="sec-sub">
+      Diferente de muitos sites antigos, o da Intermedial <strong>tem uma base funcional</strong>: é responsivo, usa HTTPS
+      corretamente e o servidor responde rápido. O problema está em outro lugar — <strong>o site não trabalha a favor do negócio</strong>.
+      O produto principal (os imóveis) é <strong>invisível para o Google</strong> na página inicial, o SEO local tem falhas graves
+      (incluindo uma página indexada como <em>"Belo Horizonte"</em>), o visual é genérico de template e há uma série de erros técnicos
+      acumulados. <strong>Veredito: não precisa refazer do zero — precisa de uma reforma profunda</strong> de design, SEO e conversão
+      para transformar visitas em contatos no WhatsApp.
+    </p>
+    <h3 style="font-size:1.05rem;margin-bottom:14px">O que o site atual faz certo (e deve ser mantido):</h3>
+    <div class="goods">
+      <div class="good">✓<span><b>Responsivo</b> — funciona em celular (Bootstrap + viewport corretos)</span></div>
+      <div class="good">✓<span><b>HTTPS bem configurado</b> — todos os redirecionamentos levam à versão segura com www</span></div>
+      <div class="good">✓<span><b>Servidor rápido</b> — resposta em ~0,13s (Hostinger/LiteSpeed)</span></div>
+      <div class="good">✓<span><b>Google Tag Manager instalado</b> — há medição de tráfego (GTM-WD7W8BTX)</span></div>
+      <div class="good">✓<span><b>robots.txt e sitemap.xml presentes</b> — estrutura básica de indexação existe</span></div>
+      <div class="good">✓<span><b>WhatsApp presente</b> — já existe canal de conversão (pode ser muito melhorado)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEMAS ===== -->
+<section style="padding-top:0">
+  <div class="container">
+    <h2 class="sec-title"><span class="num">2</span>Problemas encontrados (com evidências)</h2>
+    <p class="sec-sub">Todos os itens abaixo foram verificados no código-fonte real entregue pelo servidor ao visitante em 05/06/2026.</p>
+
+    <div class="issue">
+      <div class="issue-head"><h3>Os imóveis são invisíveis para o Google na página inicial</h3><span class="badge b-crit">Crítico</span></div>
+      <p>A vitrine "Imóveis em Destaque" chega ao navegador <strong>completamente vazia</strong> e só é preenchida depois, por JavaScript (AJAX):</p>
+      <pre><code>&lt;div id="carrossel-destaques"&gt;
+
+&lt;/div&gt;
+&lt;img id="id-gif" src=".../ajax-loader.gif" /&gt;</code></pre>
+      <p>Para uma imobiliária, os imóveis <em>são</em> o produto — e o Google recebe uma página inicial sem nenhum deles no HTML.</p>
+      <div class="impact"><b>Impacto:</b> a home não ranqueia para buscas como <em>"casa à venda em Boituva"</em>; o Google indexa uma vitrine vazia com um GIF de "carregando".</div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-head"><h3>Página de contato indexada no Google como "Belo Horizonte"</h3><span class="badge b-crit">Crítico</span></div>
+      <p>Nos resultados do Google, a página <code>/contato</code> aparece com o título <em>"Especialista em imóveis em Belo Horizonte"</em> — resto de template não personalizado. Hoje os títulos internos são genéricos: <code>/contato</code> = "Contato" e <code>/sobre</code> = "Especialista em imóveis", <strong>sem marca e sem cidade</strong>.</p>
+      <div class="impact"><b>Impacto:</b> uma imobiliária <em>"100% Boituva"</em> aparecendo como BH no Google destrói a credibilidade no clique e desperdiça as páginas mais importantes do SEO local.</div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-head"><h3>Dados estruturados incompletos e com erro</h3><span class="badge b-crit">Crítico</span></div>
+      <p>O Schema.org usa o tipo genérico <code>Organization</code> em vez de <code>RealEstateAgent</code>, e está <strong>sem telefone, sem endereço completo, sem horário e sem coordenadas</strong>. Há ainda erros: a propriedade <code>"URL"</code> em maiúsculas é inválida (o correto é <code>"url"</code>) e <code>"addressRegion": "sp"</code> em minúsculas.</p>
+      <div class="impact"><b>Impacto:</b> o Google não consegue conectar o site à ficha local nem exibir resultados enriquecidos — pontos preciosos do ranqueamento local jogados fora.</div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-head"><h3>Requisição de CSS quebrada — página HTML carregada como folha de estilo</h3><span class="badge b-high">Alto</span></div>
+      <p>O site tenta carregar como CSS a URL de uma <strong>página de navegação do Google Fonts</strong> (não é um arquivo de estilo):</p>
+      <pre><code>&lt;link rel="stylesheet"
+  href="https://fonts.google.com/icons?selected=Material%20Icons..."&gt;</code></pre>
+      <div class="impact"><b>Impacto:</b> requisição inútil em todas as visitas e risco de ícones quebrados — sinal claro de falta de revisão técnica.</div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-head"><h3>12 das 16 imagens sem texto alternativo (alt)</h3><span class="badge b-high">Alto</span></div>
+      <p>75% das imagens da home não têm o atributo <code>alt</code> — incluindo as fotos que representam os imóveis.</p>
+      <div class="impact"><b>Impacto:</b> o Google Imagens não encontra os imóveis, o SEO perde relevância e o site falha em acessibilidade (leitores de tela).</div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-head"><h3>Compartilhamento no WhatsApp sem foto de imóvel</h3><span class="badge b-high">Alto</span></div>
+      <p>A imagem de compartilhamento (<code>og:image</code>) é apenas o logo em <strong>135×135 pixels</strong>. Quando alguém compartilha o site (ou um imóvel) no WhatsApp, aparece um quadradinho minúsculo em vez de uma foto atraente de 1200×630.</p>
+      <div class="impact"><b>Impacto:</b> no mercado imobiliário o compartilhamento de link no WhatsApp é o principal boca-a-boca digital — e hoje ele chega sem apelo visual nenhum.</div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-head"><h3>Bootstrap 4.5 — sem correções de segurança desde 2023</h3><span class="badge b-high">Alto</span></div>
+      <p>O framework visual usado (Bootstrap 4.5, de 2020) teve o suporte <strong>encerrado em janeiro de 2023</strong> e não recebe mais nem correções de segurança. São 160 KB de CSS carregados para usar uma pequena fração.</p>
+      <div class="impact"><b>Impacto:</b> dívida técnica crescente, peso desnecessário e vulnerabilidades sem correção disponível.</div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-head"><h3>Controle de versão de arquivos quebrado</h3><span class="badge b-high">Alto</span></div>
+      <p>As imagens acumulam parâmetros de versão concatenados uns nos outros, evidenciando bug no sistema:</p>
+      <pre><code>5wzp8vbc.png?v=1763385092?v=1763385106?v=1763386485?v=1763387139</code></pre>
+      <div class="impact"><b>Impacto:</b> o cache do navegador é invalidado incorretamente (página mais lenta em visitas repetidas) e a URL cresce a cada atualização do site.</div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-head"><h3>Sem cabeçalhos de segurança no servidor</h3><span class="badge b-high">Alto</span></div>
+      <p>Faltam os cabeçalhos <code>Strict-Transport-Security</code> (HSTS), <code>X-Frame-Options</code> e <code>X-Content-Type-Options</code> — proteções padrão contra ataques de rebaixamento de conexão, clickjacking e injeção de conteúdo.</p>
+      <div class="impact"><b>Impacto:</b> superfície de ataque desnecessária num site que recebe dados de clientes (formulários de contato e cadastro de imóveis).</div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-head"><h3>Design genérico de template</h3><span class="badge b-med">Médio</span></div>
+      <p>O visual atual é o padrão do sistema imobiliário utilizado — o mesmo de dezenas de outras imobiliárias. Não comunica os <strong>20 anos de história</strong>, não tem fotos da equipe nem do escritório, e o texto institucional é raso.</p>
+      <div class="impact"><b>Impacto:</b> a Intermedial fica indistinguível da concorrência justamente no momento em que o cliente compara imobiliárias.</div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-head"><h3>Erros menores acumulados</h3><span class="badge b-med">Médio</span></div>
+      <p>Favicon com atributo inválido (<code>type="image/x-icon?v=1.0"</code>), título da página com quebra de linha dentro da tag, e meta description também quebrada em duas linhas.</p>
+      <div class="impact"><b>Impacto:</b> individualmente pequenos, mas juntos sinalizam abandono técnico para auditorias e ferramentas do Google.</div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-head"><h3>Nenhum conteúdo orgânico (blog/guias)</h3><span class="badge b-med">Médio</span></div>
+      <p>Não há blog ativo, guia de bairros, conteúdo sobre financiamento ou documentação — temas que um comprador de imóvel em Boituva pesquisa no Google antes de escolher a imobiliária.</p>
+      <div class="impact"><b>Impacto:</b> o site só pode ser encontrado por quem já conhece a marca; zero captação orgânica de novos clientes.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TABELA ===== -->
+<section style="padding-top:0">
+  <div class="container">
+    <h2 class="sec-title"><span class="num">3</span>Tabela-resumo</h2>
+    <table>
+      <tr><th>Problema</th><th>Severidade</th><th>Impacto no negócio</th></tr>
+      <tr><td>Imóveis invisíveis para o Google (AJAX)</td><td>🔴 Crítico</td><td>Home não ranqueia para "imóvel em Boituva"</td></tr>
+      <tr><td>Página indexada como "Belo Horizonte"</td><td>🔴 Crítico</td><td>Credibilidade + SEO local destruídos</td></tr>
+      <tr><td>Schema.org incompleto e com erros</td><td>🔴 Crítico</td><td>Sem conexão com a busca local do Google</td></tr>
+      <tr><td>CSS quebrado (página HTML como estilo)</td><td>🟠 Alto</td><td>Requisição inútil, ícones em risco</td></tr>
+      <tr><td>75% das imagens sem alt</td><td>🟠 Alto</td><td>Invisível no Google Imagens</td></tr>
+      <tr><td>og:image de 135px</td><td>🟠 Alto</td><td>Compartilhamento no WhatsApp sem apelo</td></tr>
+      <tr><td>Bootstrap 4.5 sem suporte</td><td>🟠 Alto</td><td>Vulnerabilidades sem correção</td></tr>
+      <tr><td>Cache-busting quebrado (?v=?v=?v=)</td><td>🟠 Alto</td><td>Site mais lento em visitas repetidas</td></tr>
+      <tr><td>Sem headers de segurança</td><td>🟠 Alto</td><td>Exposição desnecessária</td></tr>
+      <tr><td>Design genérico de template</td><td>🟡 Médio</td><td>Indistinguível da concorrência</td></tr>
+      <tr><td>Erros de HTML acumulados</td><td>🟡 Médio</td><td>Sinais negativos para o Google</td></tr>
+      <tr><td>Sem blog/conteúdo orgânico</td><td>🟡 Médio</td><td>Zero captação de novos clientes</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===== ANTES x DEPOIS ===== -->
+<section style="padding-top:0">
+  <div class="container">
+    <h2 class="sec-title"><span class="num">4</span>Antes × Depois</h2>
+    <p class="sec-sub">Comparativo entre o site atual e o novo modelo já desenvolvido (aba "Ver o Site Novo").</p>
+    <div class="vs">
+      <div class="vs-card old">
+        <h3>😐 Site atual</h3>
+        <ul>
+          <li>Vitrine de imóveis vazia para o Google</li>
+          <li>Títulos genéricos ("Contato", sem cidade)</li>
+          <li>Indexado como "Belo Horizonte" no Google</li>
+          <li>Compartilha no WhatsApp com logo 135px</li>
+          <li>75% das imagens sem alt</li>
+          <li>Visual padrão de template imobiliário</li>
+          <li>20 anos de história escondidos</li>
+          <li>Sem horário, sem mapa na home</li>
+        </ul>
+      </div>
+      <div class="vs-card new">
+        <h3>🚀 Novo modelo (2026)</h3>
+        <ul>
+          <li>Imóveis no HTML — 100% visíveis ao Google</li>
+          <li>Schema.org RealEstateAgent completo</li>
+          <li>Título e descrição otimizados para Boituva</li>
+          <li>og:image 1200×630 com foto de imóvel</li>
+          <li>Toda imagem com alt descritivo</li>
+          <li>Design próprio premium — azul + dourado</li>
+          <li>"20 anos · 100% Boituva" como bandeira</li>
+          <li>Mapa, horário, CRECI e WhatsApp em destaque</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROADMAP ===== -->
+<section style="padding-top:0">
+  <div class="container">
+    <h2 class="sec-title"><span class="num">5</span>Roadmap sugerido</h2>
+    <div class="road">
+      <div class="phase"><div class="n">1</div><h4>Correções urgentes</h4><p>Títulos das páginas, Schema.org, alt das imagens, og:image e o CSS quebrado — ganhos rápidos no site atual.</p></div>
+      <div class="phase"><div class="n">2</div><h4>Novo site</h4><p>Publicar o novo design com imóveis renderizados no HTML (SEO) e integração com o sistema atual de imóveis.</p></div>
+      <div class="phase"><div class="n">3</div><h4>Presença local</h4><p>Google Business Profile otimizado + páginas de bairro ("imóveis no Portal Ville") + avaliações.</p></div>
+      <div class="phase"><div class="n">4</div><h4>Conteúdo</h4><p>Guia de bairros de Boituva, financiamento passo a passo, vídeos dos imóveis — tráfego orgânico contínuo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="final">
+      <h2>O novo modelo já está pronto para demonstração</h2>
+      <p>Protótipo navegável completo com vitrine de imóveis, busca, mapa integrado e WhatsApp em todos os pontos de decisão.</p>
+      <a class="btn" href="index.html">Ver o novo site →</a>
+    </div>
+  </div>
+</section>
+
+<footer>Relatório técnico gerado a partir da inspeção do código-fonte real de intermedial.com.br · 05/06/2026</footer>
+</body>
+</html>
