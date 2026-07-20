@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Relatório de Melhorias — Intermedial Imóveis | Análise Técnica do Site</title>
+<title>Relatório de Melhorias - Intermedial Imóveis | Análise Técnica do Site</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -163,20 +163,20 @@ footer{text-align:center;padding:34px 0;color:var(--ink-soft);font-size:.82rem}
     <h2 class="sec-title"><span class="num">1</span>Resumo executivo</h2>
     <p class="sec-sub">
       Diferente de muitos sites antigos, o da Intermedial <strong>tem uma base funcional</strong>: é responsivo, usa HTTPS
-      corretamente e o servidor responde rápido. O problema está em outro lugar — <strong>o site não trabalha a favor do negócio</strong>.
+      corretamente e o servidor responde rápido. O problema está em outro lugar - <strong>o site não trabalha a favor do negócio</strong>.
       O produto principal (os imóveis) é <strong>invisível para o Google</strong> na página inicial, o SEO local tem falhas graves
       (incluindo uma página indexada como <em>"Belo Horizonte"</em>), o visual é genérico de template e há uma série de erros técnicos
-      acumulados. <strong>Veredito: não precisa refazer do zero — precisa de uma reforma profunda</strong> de design, SEO e conversão
+      acumulados. <strong>Veredito: não precisa refazer do zero - precisa de uma reforma profunda</strong> de design, SEO e conversão
       para transformar visitas em contatos no WhatsApp.
     </p>
     <h3 style="font-size:1.05rem;margin-bottom:14px">O que o site atual faz certo (e deve ser mantido):</h3>
     <div class="goods">
-      <div class="good">✓<span><b>Responsivo</b> — funciona em celular (Bootstrap + viewport corretos)</span></div>
-      <div class="good">✓<span><b>HTTPS bem configurado</b> — todos os redirecionamentos levam à versão segura com www</span></div>
-      <div class="good">✓<span><b>Servidor rápido</b> — resposta em ~0,13s (Hostinger/LiteSpeed)</span></div>
-      <div class="good">✓<span><b>Google Tag Manager instalado</b> — há medição de tráfego (GTM-WD7W8BTX)</span></div>
-      <div class="good">✓<span><b>robots.txt e sitemap.xml presentes</b> — estrutura básica de indexação existe</span></div>
-      <div class="good">✓<span><b>WhatsApp presente</b> — já existe canal de conversão (pode ser muito melhorado)</span></div>
+      <div class="good">✓<span><b>Responsivo</b> - funciona em celular (Bootstrap + viewport corretos)</span></div>
+      <div class="good">✓<span><b>HTTPS bem configurado</b> - todos os redirecionamentos levam à versão segura com www</span></div>
+      <div class="good">✓<span><b>Servidor rápido</b> - resposta em ~0,13s (Hostinger/LiteSpeed)</span></div>
+      <div class="good">✓<span><b>Google Tag Manager instalado</b> - há medição de tráfego (GTM-WD7W8BTX)</span></div>
+      <div class="good">✓<span><b>robots.txt e sitemap.xml presentes</b> - estrutura básica de indexação existe</span></div>
+      <div class="good">✓<span><b>WhatsApp presente</b> - já existe canal de conversão (pode ser muito melhorado)</span></div>
     </div>
   </div>
 </section>
@@ -194,44 +194,44 @@ footer{text-align:center;padding:34px 0;color:var(--ink-soft);font-size:.82rem}
 
 &lt;/div&gt;
 &lt;img id="id-gif" src=".../ajax-loader.gif" /&gt;</code></pre>
-      <p>Para uma imobiliária, os imóveis <em>são</em> o produto — e o Google recebe uma página inicial sem nenhum deles no HTML.</p>
+      <p>Para uma imobiliária, os imóveis <em>são</em> o produto - e o Google recebe uma página inicial sem nenhum deles no HTML.</p>
       <div class="impact"><b>Impacto:</b> a home não ranqueia para buscas como <em>"casa à venda em Boituva"</em>; o Google indexa uma vitrine vazia com um GIF de "carregando".</div>
     </div>
 
     <div class="issue">
       <div class="issue-head"><h3>Página de contato indexada no Google como "Belo Horizonte"</h3><span class="badge b-crit">Crítico</span></div>
-      <p>Nos resultados do Google, a página <code>/contato</code> aparece com o título <em>"Especialista em imóveis em Belo Horizonte"</em> — resto de template não personalizado. Hoje os títulos internos são genéricos: <code>/contato</code> = "Contato" e <code>/sobre</code> = "Especialista em imóveis", <strong>sem marca e sem cidade</strong>.</p>
+      <p>Nos resultados do Google, a página <code>/contato</code> aparece com o título <em>"Especialista em imóveis em Belo Horizonte"</em> - resto de template não personalizado. Hoje os títulos internos são genéricos: <code>/contato</code> = "Contato" e <code>/sobre</code> = "Especialista em imóveis", <strong>sem marca e sem cidade</strong>.</p>
       <div class="impact"><b>Impacto:</b> uma imobiliária <em>"100% Boituva"</em> aparecendo como BH no Google destrói a credibilidade no clique e desperdiça as páginas mais importantes do SEO local.</div>
     </div>
 
     <div class="issue">
       <div class="issue-head"><h3>Dados estruturados incompletos e com erro</h3><span class="badge b-crit">Crítico</span></div>
       <p>O Schema.org usa o tipo genérico <code>Organization</code> em vez de <code>RealEstateAgent</code>, e está <strong>sem telefone, sem endereço completo, sem horário e sem coordenadas</strong>. Há ainda erros: a propriedade <code>"URL"</code> em maiúsculas é inválida (o correto é <code>"url"</code>) e <code>"addressRegion": "sp"</code> em minúsculas.</p>
-      <div class="impact"><b>Impacto:</b> o Google não consegue conectar o site à ficha local nem exibir resultados enriquecidos — pontos preciosos do ranqueamento local jogados fora.</div>
+      <div class="impact"><b>Impacto:</b> o Google não consegue conectar o site à ficha local nem exibir resultados enriquecidos - pontos preciosos do ranqueamento local jogados fora.</div>
     </div>
 
     <div class="issue">
-      <div class="issue-head"><h3>Requisição de CSS quebrada — página HTML carregada como folha de estilo</h3><span class="badge b-high">Alto</span></div>
+      <div class="issue-head"><h3>Requisição de CSS quebrada - página HTML carregada como folha de estilo</h3><span class="badge b-high">Alto</span></div>
       <p>O site tenta carregar como CSS a URL de uma <strong>página de navegação do Google Fonts</strong> (não é um arquivo de estilo):</p>
       <pre><code>&lt;link rel="stylesheet"
   href="https://fonts.google.com/icons?selected=Material%20Icons..."&gt;</code></pre>
-      <div class="impact"><b>Impacto:</b> requisição inútil em todas as visitas e risco de ícones quebrados — sinal claro de falta de revisão técnica.</div>
+      <div class="impact"><b>Impacto:</b> requisição inútil em todas as visitas e risco de ícones quebrados - sinal claro de falta de revisão técnica.</div>
     </div>
 
     <div class="issue">
       <div class="issue-head"><h3>12 das 16 imagens sem texto alternativo (alt)</h3><span class="badge b-high">Alto</span></div>
-      <p>75% das imagens da home não têm o atributo <code>alt</code> — incluindo as fotos que representam os imóveis.</p>
+      <p>75% das imagens da home não têm o atributo <code>alt</code> - incluindo as fotos que representam os imóveis.</p>
       <div class="impact"><b>Impacto:</b> o Google Imagens não encontra os imóveis, o SEO perde relevância e o site falha em acessibilidade (leitores de tela).</div>
     </div>
 
     <div class="issue">
       <div class="issue-head"><h3>Compartilhamento no WhatsApp sem foto de imóvel</h3><span class="badge b-high">Alto</span></div>
       <p>A imagem de compartilhamento (<code>og:image</code>) é apenas o logo em <strong>135×135 pixels</strong>. Quando alguém compartilha o site (ou um imóvel) no WhatsApp, aparece um quadradinho minúsculo em vez de uma foto atraente de 1200×630.</p>
-      <div class="impact"><b>Impacto:</b> no mercado imobiliário o compartilhamento de link no WhatsApp é o principal boca-a-boca digital — e hoje ele chega sem apelo visual nenhum.</div>
+      <div class="impact"><b>Impacto:</b> no mercado imobiliário o compartilhamento de link no WhatsApp é o principal boca-a-boca digital - e hoje ele chega sem apelo visual nenhum.</div>
     </div>
 
     <div class="issue">
-      <div class="issue-head"><h3>Bootstrap 4.5 — sem correções de segurança desde 2023</h3><span class="badge b-high">Alto</span></div>
+      <div class="issue-head"><h3>Bootstrap 4.5 - sem correções de segurança desde 2023</h3><span class="badge b-high">Alto</span></div>
       <p>O framework visual usado (Bootstrap 4.5, de 2020) teve o suporte <strong>encerrado em janeiro de 2023</strong> e não recebe mais nem correções de segurança. São 160 KB de CSS carregados para usar uma pequena fração.</p>
       <div class="impact"><b>Impacto:</b> dívida técnica crescente, peso desnecessário e vulnerabilidades sem correção disponível.</div>
     </div>
@@ -245,13 +245,13 @@ footer{text-align:center;padding:34px 0;color:var(--ink-soft);font-size:.82rem}
 
     <div class="issue">
       <div class="issue-head"><h3>Sem cabeçalhos de segurança no servidor</h3><span class="badge b-high">Alto</span></div>
-      <p>Faltam os cabeçalhos <code>Strict-Transport-Security</code> (HSTS), <code>X-Frame-Options</code> e <code>X-Content-Type-Options</code> — proteções padrão contra ataques de rebaixamento de conexão, clickjacking e injeção de conteúdo.</p>
+      <p>Faltam os cabeçalhos <code>Strict-Transport-Security</code> (HSTS), <code>X-Frame-Options</code> e <code>X-Content-Type-Options</code> - proteções padrão contra ataques de rebaixamento de conexão, clickjacking e injeção de conteúdo.</p>
       <div class="impact"><b>Impacto:</b> superfície de ataque desnecessária num site que recebe dados de clientes (formulários de contato e cadastro de imóveis).</div>
     </div>
 
     <div class="issue">
       <div class="issue-head"><h3>Design genérico de template</h3><span class="badge b-med">Médio</span></div>
-      <p>O visual atual é o padrão do sistema imobiliário utilizado — o mesmo de dezenas de outras imobiliárias. Não comunica os <strong>20 anos de história</strong>, não tem fotos da equipe nem do escritório, e o texto institucional é raso.</p>
+      <p>O visual atual é o padrão do sistema imobiliário utilizado - o mesmo de dezenas de outras imobiliárias. Não comunica os <strong>20 anos de história</strong>, não tem fotos da equipe nem do escritório, e o texto institucional é raso.</p>
       <div class="impact"><b>Impacto:</b> a Intermedial fica indistinguível da concorrência justamente no momento em que o cliente compara imobiliárias.</div>
     </div>
 
@@ -263,7 +263,7 @@ footer{text-align:center;padding:34px 0;color:var(--ink-soft);font-size:.82rem}
 
     <div class="issue">
       <div class="issue-head"><h3>Nenhum conteúdo orgânico (blog/guias)</h3><span class="badge b-med">Médio</span></div>
-      <p>Não há blog ativo, guia de bairros, conteúdo sobre financiamento ou documentação — temas que um comprador de imóvel em Boituva pesquisa no Google antes de escolher a imobiliária.</p>
+      <p>Não há blog ativo, guia de bairros, conteúdo sobre financiamento ou documentação - temas que um comprador de imóvel em Boituva pesquisa no Google antes de escolher a imobiliária.</p>
       <div class="impact"><b>Impacto:</b> o site só pode ser encontrado por quem já conhece a marca; zero captação orgânica de novos clientes.</div>
     </div>
   </div>
@@ -313,12 +313,12 @@ footer{text-align:center;padding:34px 0;color:var(--ink-soft);font-size:.82rem}
       <div class="vs-card new">
         <h3>🚀 Novo modelo (2026)</h3>
         <ul>
-          <li>Imóveis no HTML — 100% visíveis ao Google</li>
+          <li>Imóveis no HTML - 100% visíveis ao Google</li>
           <li>Schema.org RealEstateAgent completo</li>
           <li>Título e descrição otimizados para Boituva</li>
           <li>og:image 1200×630 com foto de imóvel</li>
           <li>Toda imagem com alt descritivo</li>
-          <li>Design próprio premium — azul + dourado</li>
+          <li>Design próprio premium - azul + dourado</li>
           <li>"20 anos · 100% Boituva" como bandeira</li>
           <li>Mapa, horário, CRECI e WhatsApp em destaque</li>
         </ul>
@@ -332,10 +332,10 @@ footer{text-align:center;padding:34px 0;color:var(--ink-soft);font-size:.82rem}
   <div class="container">
     <h2 class="sec-title"><span class="num">5</span>Roadmap sugerido</h2>
     <div class="road">
-      <div class="phase"><div class="n">1</div><h4>Correções urgentes</h4><p>Títulos das páginas, Schema.org, alt das imagens, og:image e o CSS quebrado — ganhos rápidos no site atual.</p></div>
+      <div class="phase"><div class="n">1</div><h4>Correções urgentes</h4><p>Títulos das páginas, Schema.org, alt das imagens, og:image e o CSS quebrado - ganhos rápidos no site atual.</p></div>
       <div class="phase"><div class="n">2</div><h4>Novo site</h4><p>Publicar o novo design com imóveis renderizados no HTML (SEO) e integração com o sistema atual de imóveis.</p></div>
       <div class="phase"><div class="n">3</div><h4>Presença local</h4><p>Google Business Profile otimizado + páginas de bairro ("imóveis no Portal Ville") + avaliações.</p></div>
-      <div class="phase"><div class="n">4</div><h4>Conteúdo</h4><p>Guia de bairros de Boituva, financiamento passo a passo, vídeos dos imóveis — tráfego orgânico contínuo.</p></div>
+      <div class="phase"><div class="n">4</div><h4>Conteúdo</h4><p>Guia de bairros de Boituva, financiamento passo a passo, vídeos dos imóveis - tráfego orgânico contínuo.</p></div>
     </div>
   </div>
 </section>
